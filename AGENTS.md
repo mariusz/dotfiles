@@ -14,7 +14,7 @@ After editing UI files, run a Rams quick_review on them with via set to rules, a
 
 # Commits and pull requests
 
-Before drafting a commit message, PR title, or PR description, run `humanizer:humanizer` in embedded mode.
+Before drafting a commit message, PR title, or PR description, run `humanizer` (`humanizer:humanizer` in Codex) in embedded mode.
 
 For every PR you create or update, run `excellent-pr` by default to show user impact, before-and-after visuals when useful, and test evidence. Use `make-pr-easy-to-review` instead when reviewers need help navigating the diff, as with large refactors, generated files, noisy commit histories, or mixed mechanical and logic changes.
 
