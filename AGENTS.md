@@ -2,10 +2,6 @@
 
 Before starting work, creating a branch, or creating a git worktree in any repository, run `git fetch origin` and branch from the latest `origin/main` (or the repo's remote default branch) rather than a potentially stale local branch.
 
-# UI changes
-
-After editing UI files, run a Rams quick_review on them with via set to rules, and fix what it flags.
-
 # Running commands
 
 - Run long commands in the background and wait for the completion notification. If your tool has no notifications, make one blocking call with a timeout that covers the whole job. Never poll with `sleep`.
