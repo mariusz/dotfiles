@@ -1,0 +1,94 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/mariusz/.config/attyx/shell-integration/agent-bin/attyx-codex-usage idle"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent codex --feature-session-naming=false 2>/dev/null || true'",
+            "timeout": 5,
+            "statusMessage": "Loading Rex terminal context"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/mariusz/.config/attyx/shell-integration/agent-bin/attyx-codex-usage working"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/opt/homebrew/bin/python3 -I /Users/mariusz/.codex/hooks/test-hook.py",
+            "timeout": 10,
+            "statusMessage": "Checking project files"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/mariusz/.config/attyx/shell-integration/agent-bin/attyx-codex-usage working"
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/mariusz/.config/attyx/shell-integration/agent-bin/attyx-codex-usage input"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/mariusz/.config/attyx/shell-integration/agent-bin/attyx-codex-usage idle"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/opt/homebrew/bin/python3 -I /Users/mariusz/.codex/hooks/test-hook.py",
+            "timeout": 115,
+            "statusMessage": "Checking for changes and running offline unit tests"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/opt/homebrew/bin/python3 -I /Users/mariusz/.local/bin/reap-chromium-zombies",
+            "timeout": 5,
+            "statusMessage": "Reaping zombie Chromium processes"
+          }
+        ]
+      }
+    ]
+  }
+}

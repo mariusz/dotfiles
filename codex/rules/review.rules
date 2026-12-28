@@ -1,0 +1,11 @@
+# Route destructive operations through approval, even with overlapping allow rules.
+prefix_rule(pattern=["git", ["push", "restore", "clean", "reset"]], decision="prompt")
+prefix_rule(pattern=["git", "checkout", "--"], decision="prompt")
+prefix_rule(pattern=["git", "stash", ["clear", "drop"]], decision="prompt")
+prefix_rule(pattern=["git", "worktree", "remove"], decision="prompt")
+prefix_rule(pattern=["gh", "pr", "merge"], decision="prompt")
+prefix_rule(pattern=["gh", "auth", "status", "--show-token"], decision="forbidden")
+prefix_rule(pattern=["gh", "auth", "token"], decision="forbidden")
+# The API accepts arbitrary methods, including DELETE.
+prefix_rule(pattern=["gh", "api"], decision="prompt")
+prefix_rule(pattern=["git", "rm", "-r", "."], decision="prompt")

@@ -1,0 +1,129 @@
+# Portable Codex configuration template.
+# Copied to ~/.codex/config.toml on first install (not symlinked) because Codex
+# mutates config.toml in place with local trusted project paths and hook hashes.
+
+model = "gpt-6.3-astra"
+model_reasoning_effort = "medium"
+service_tier = "default"
+personality = "pragmatic"
+
+[marketplaces.paper]
+source_type = "git"
+source = "https://github.com/paper-design/agent-plugins.git"
+
+[marketplaces.compound-engineering-plugin]
+source_type = "git"
+source = "https://github.com/everyinc/compound-engineering-plugin.git"
+
+[plugins."documents@openai-primary-runtime"]
+enabled = true
+
+[plugins."spreadsheets@openai-primary-runtime"]
+enabled = true
+
+[plugins."presentations@openai-primary-runtime"]
+enabled = true
+
+[plugins."github@openai-curated"]
+enabled = true
+
+[plugins."netlify@openai-curated"]
+enabled = true
+
+[plugins."jam@openai-curated"]
+enabled = true
+
+[plugins."pdf@openai-primary-runtime"]
+enabled = true
+
+[plugins."template-creator@openai-primary-runtime"]
+enabled = true
+
+[plugins."posthog@openai-curated"]
+enabled = true
+
+[plugins."computer-use@openai-bundled"]
+enabled = true
+
+[plugins."chrome@openai-bundled"]
+enabled = true
+
+[plugins."visualize@openai-bundled"]
+enabled = true
+
+[plugins."browser@openai-bundled"]
+enabled = true
+
+[plugins."codex-app-tools@openai-bundled"]
+enabled = true
+
+[plugins."unified-computer-use@openai-bundled"]
+enabled = true
+
+[plugins."compound-engineering@compound-engineering-plugin"]
+enabled = true
+
+[plugins."plan@openai-bundled"]
+enabled = true
+
+[mcp_servers.paper]
+url = "http://127.0.0.1:29979/mcp"
+
+[mcp_servers.linear]
+url = "https://mcp.linear.app/mcp"
+
+[mcp_servers.pencil]
+command = "/Applications/Pen.app/Contents/Resources/app.asar.unpacked/out/mcp-server-darwin-arm64"
+args = ["--app", "desktop", "--agent", "codexCLI"]
+
+[mcp_servers.mobbin]
+url = "https://api.mobbin.com/mcp"
+
+[mcp_servers.cloudflare]
+url = "https://mcp.cloudflare.com/mcp"
+
+[mcp_servers.cloudflare-docs]
+url = "https://docs.mcp.cloudflare.com/mcp"
+
+[mcp_servers.cloudflare-bindings]
+url = "https://bindings.mcp.cloudflare.com/mcp"
+
+[mcp_servers.cloudflare-builds]
+url = "https://builds.mcp.cloudflare.com/mcp"
+
+[mcp_servers.cloudflare-observability]
+url = "https://observability.mcp.cloudflare.com/mcp"
+
+[mcp_servers.doop]
+url = "https://doop.design/mcp"
+
+[mcp_servers.figma]
+url = "https://mcp.figma.com/mcp"
+
+[mcp_servers.arego]
+url = "http://127.0.0.1:7331/mcp"
+
+[desktop]
+ambient-suggestions-enabled = false
+sansFontSize = 14
+codeFontSize = 13
+conversationDetailMode = "STEPS_PROSE"
+show-context-window-usage = true
+defaultTerminalLocation = "right"
+preventSleepWhileRunning = true
+keepRemoteControlAwakeWhilePluggedIn = true
+dock-icon-preference = "codex-system"
+selected-avatar-id = "null-signal"
+open-link-in-target-preference = "external-browser"
+avatar-overlay-pet-visible = false
+migratedFollowUpQueueToSteer = true
+
+[desktop.open-in-target-preferences]
+global = "fileManager"
+
+[features]
+js_repl = false
+
+[tui]
+resume_cwd = "current"
+screen_reader_detection_done = true

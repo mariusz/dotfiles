@@ -18,3 +18,9 @@ For every PR you create or update, run `excellent-pr` by default to show user im
 
 - After you spawn a thread with `--parent-self`, finish your other work and end your turn. bb wakes you when the child finishes, fails or needs input, so don't poll it.
 - Use `bb thread wait` only when the next step in this turn needs the result. Call it once with a timeout that covers the whole job, such as `--timeout 30m`, and keep waiting on that same command if your shell tool returns before it ends. Never loop over short timeouts: each one that expires is recorded as a failed command.
+
+# Spawning DeepSeek agents
+
+- Always spawn DeepSeek workers through `pi` (`deepseek/*`), never `acp-opencode` (`opencode-go/*`).
+- Default to `deepseek/deepseek-flash` with `reasoningLevel: "low"` (or `"none"` for mechanical/shipping work). Reserve `deepseek/deepseek-v4-pro` (`high`) only for hard debugging or architecture/planning—it has no `low`/`medium` tier and defaults to `high`.
+- Keep each DeepSeek worker scoped to one slice in a fresh thread rather than reusing long multi-turn threads that hit compaction.
